@@ -1,0 +1,13 @@
+title: pit
+description: A running feed on animation, interaction and UI craft for vibe coding, written in plain English.
+url: https://pit.artyfartybob.com
+baseurl: ""
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+exclude:
+  - README.md
+  - HOW-TO-ADD.md

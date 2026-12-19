@@ -1,0 +1,38 @@
+---
+layout: default
+body_class: home
+title: Animation and UI craft for vibe coding
+---
+<section class="hero">
+  <h1 class="stack" aria-label="pit">
+    <span aria-hidden="true">P</span><span aria-hidden="true">I</span><span aria-hidden="true">T</span>
+    <i class="lens"></i>
+  </h1>
+  <p class="tagline rise" style="--d:0">What's new in animation, interaction and UI craft for vibe coding, in plain English.</p>
+  <div class="actions rise" style="--d:1">
+    <a class="btn" href="{{ '/playbook/' | relative_url }}">Open the prompt playbook</a>
+    <a class="btn ghost" href="#feed">Read the feed</a>
+  </div>
+</section>
+
+<a class="band rise" style="--d:2" href="{{ '/playbook/' | relative_url }}">
+  <h2>Prompt playbook</h2>
+  <p>Copy-and-paste prompts that get AI coding tools to build polished motion: page transitions, scroll reveals, button presses, drawers, text reveals and more. Each one comes with a fix for when it goes wrong.</p>
+  <span class="btn go">15 prompts and counting</span>
+</a>
+
+<h2 class="feed-title" id="feed">The feed</h2>
+<ul class="feed">
+  {% for post in site.posts %}
+  <li>
+    <a href="{{ post.url | relative_url }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <h3>{{ post.title }} <span class="arrow" aria-hidden="true">→</span></h3>
+        {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+      </div>
+      {% if post.kind %}<span class="tag">{{ post.kind }}</span>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>

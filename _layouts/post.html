@@ -1,0 +1,15 @@
+---
+layout: default
+body_class: post
+---
+<article class="entry">
+  <header class="entry-head">
+    <p class="kicker"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>{% if page.kind %} · {{ page.kind }}{% endif %}</p>
+    <h1 class="split">{{ page.title }}</h1>
+    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <p class="back"><a class="btn" href="{{ '/' | relative_url }}">← Back to the feed</a></p>
+</article>
