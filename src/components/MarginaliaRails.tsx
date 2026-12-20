@@ -1,3 +1,5 @@
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export function MarginaliaRails() {
   return (
     <>
@@ -23,7 +25,7 @@ export function MarginaliaRails() {
           pit // free to take
         </span>
         <a
-          href="/feed.xml"
+          href={`${basePath}/feed.xml`}
           className="pit-rail font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--yellow)]/80 no-underline transition-colors hover:text-[var(--yellow)]"
         >
           rss

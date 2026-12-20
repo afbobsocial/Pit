@@ -189,10 +189,12 @@ export function BrandDock() {
   );
 }
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export function StaticBrandMark() {
   return (
     <a
-      href="/"
+      href={`${basePath}/`}
       className="pit-brand"
       aria-label="artyfartybob, the pit: home"
     >

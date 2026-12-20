@@ -22,6 +22,8 @@ import {
 import { SpecimenBox } from "./SpecimenBox";
 import { ToastStack, type ToastMessage } from "./ToastStack";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 type TabId = "all" | "snippets" | "playbook" | "dispatches";
 
 const PLAYBOOK_CATEGORIES: ("all" | PlaybookCategory)[] = [
@@ -1211,7 +1213,7 @@ export function PitLedger({ data }: { data: PitData }) {
             <span className="font-mono text-[11px] uppercase tracking-[0.09em] text-[var(--ink-muted)] tabular-nums">
               {filteredDispatches.length} published ·{" "}
               <a
-                href="/feed.xml"
+                href={`${basePath}/feed.xml`}
                 className="text-[var(--yellow)] hover:underline"
               >
                 Atom feed

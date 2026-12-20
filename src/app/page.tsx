@@ -5,6 +5,8 @@ import { PitLedger } from "@/components/PitLedger";
 import { PitPet } from "@/components/PitPet";
 import { getPitData } from "@/lib/content";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export default function HomePage() {
   const data = getPitData();
 
@@ -46,7 +48,7 @@ export default function HomePage() {
               misnomer
             </a>
             <a
-              href="/feed.xml"
+              href={`${basePath}/feed.xml`}
               className="text-[var(--yellow)] no-underline hover:underline"
             >
               RSS

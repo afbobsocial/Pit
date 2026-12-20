@@ -23,17 +23,19 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
   title: "the pit · artyfartybob",
   description:
     "A running feed on animation, interaction and UI craft for vibe coding, written in plain English.",
   metadataBase: new URL("https://pit.artyfartybob.com"),
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: `${basePath}/favicon.svg`, type: "image/svg+xml" }],
   },
   alternates: {
     types: {
-      "application/atom+xml": "/feed.xml",
+      "application/atom+xml": `${basePath}/feed.xml`,
     },
   },
   openGraph: {
