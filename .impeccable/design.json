@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "the pit",
+  "mode": "dark",
+  "palette": {
+    "night": "#070024",
+    "surfaceDeep": "#040016",
+    "surfaceRaised": "#0e0734",
+    "surfaceHover": "#160d47",
+    "surfaceDock": "rgba(7, 0, 36, 0.96)",
+    "yellow": "#fcff40",
+    "yellowSoft": "rgba(252, 255, 64, 0.96)",
+    "yellowTint": "rgba(252, 255, 64, 0.08)",
+    "yellowTintStrong": "rgba(252, 255, 64, 0.14)",
+    "inkPrimary": "#eeeaf8",
+    "inkSecondary": "#c5bee0",
+    "inkMuted": "#9e96c2",
+    "inkInverse": "#070024",
+    "hairlineSubtle": "rgba(252, 255, 64, 0.15)",
+    "hairlineStrong": "rgba(252, 255, 64, 0.36)",
+    "hairlineSolid": "#fcff40"
+  },
+  "typography": {
+    "brand": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "body": "\"Bai Jamjuree\", system-ui, sans-serif",
+    "display": "\"Space Grotesk\", \"Helvetica Neue\", Arial, sans-serif",
+    "mono": "\"IBM Plex Mono\", ui-monospace, \"SF Mono\", Menlo, monospace"
+  },
+  "motion": {
+    "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "durFast": "150ms",
+    "durBase": "220ms",
+    "durSlow": "400ms"
+  },
+  "layout": {
+    "measureLedger": "61.25rem",
+    "measureProse": "42.5rem",
+    "dockHeight": "56px",
+    "grainOpacity": 0.22
+  }
+}
