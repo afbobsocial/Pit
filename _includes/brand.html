@@ -1,4 +1,4 @@
-<a class="brand{% if include.intro %} intro{% endif %}" href="{{ '/' | relative_url }}" aria-label="artyfartybob, the pit: home">
+<a class="brand{% if include.intro %} intro{% endif %}" href="{% if include.intro %}#top{% else %}{{ '/' | relative_url }}{% endif %}" aria-label="artyfartybob, the pit{% if include.intro %}: back to top{% else %}: home{% endif %}">
   <img class="brand-icon pill" src="{{ '/assets/pill.svg' | relative_url }}" width="28" height="28" alt="">
   <span class="brand-word left" aria-hidden="true">artyfartybob</span>
   <span class="brand-bar" aria-hidden="true">|</span>

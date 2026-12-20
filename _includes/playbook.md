@@ -1,10 +1,3 @@
----
-layout: doc
-title: Prompt playbook
-permalink: /playbook/
-kicker: "Living page · Updated Dec 14, 2026"
-summary: "Ready-to-paste prompts that get AI coding tools to build polished motion instead of generic motion."
----
 
 ## How to use this playbook
 

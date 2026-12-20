@@ -91,6 +91,6 @@ A few of these fit interactive music and lyric pages especially well. The first 
 
 1. **Install the GSAP skills in your AI coding tool.** It is free, one line, and the quickest way to better animation from any prompt ([install steps](https://github.com/greensock/gsap-skills)).
 2. **Write a one-page motion brief.** Three lines are enough: the feeling (calm, punchy, dreamy), how fast things move, and one rule like "no bouncing". Tell your AI tool to read it before every change.
-3. **Try a page-to-page transition.** Ask for "cross-document view transitions" on any two-page site and watch the morph. It now works in every major browser. This site uses one: click between the feed and the playbook.
+3. **Try a page-to-page transition.** Ask for "cross-document view transitions" on any two-page site and watch the morph. It now works in every major browser..
 4. **Run the slop check on something you built.** Hold it against the giveaway list above and change the font and colours first. Those two fix most of the "AI look".
 5. **Open Figma Motion once.** Animate one button on its timeline, then copy the code it gives you, to see how designed motion becomes real code.

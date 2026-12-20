@@ -12,7 +12,7 @@ layout: null
   {% for post in site.posts limit:20 %}
   <entry>
     <title>{{ post.title | xml_escape }}</title>
-    <link href="{{ post.url | absolute_url }}"/>
+    <link href="{{ '/' | absolute_url }}#{{ post.slug }}"/>
     <updated>{{ post.date | date_to_xmlschema }}</updated>
     <id>{{ post.url | absolute_url }}</id>
     <summary>{{ post.summary | xml_escape }}</summary>

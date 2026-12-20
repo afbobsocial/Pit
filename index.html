@@ -2,30 +2,64 @@
 layout: default
 body_class: home
 ---
-<header class="hero">
-  {% include brand.html intro=true %}
+{% capture snippets %}{% include snippets.md %}{% endcapture %}
+{% capture playbook %}{% include playbook.md %}{% endcapture %}
+<div class="dock">{% include brand.html intro=true %}</div>
+
+<header class="hero" id="top">
+  <h1 class="sr-only">artyfartybob, the pit</h1>
   <p class="tagline">I’m collecting AI repos, .mds and junk overall<br>You’re free to take it.</p>
-  <a class="down" href="#main" aria-label="See what's in the pit">↓</a>
+  <a class="down" href="#inside" aria-label="See what's in the pit">↓</a>
 </header>
 
-<main id="main" class="pile">
-  <h2 class="pile-title">What’s in the pit</h2>
-  <ul class="list">
-    <li>
-      <a href="{{ '/playbook/' | relative_url }}">
-        <span class="what">Prompt playbook</span>
-        <span class="why">Copy-and-paste prompts that get AI coding tools to build smooth, polished animation. 15 so far.</span>
-        <span class="when">Updated Dec 14, 2026</span>
-      </a>
-    </li>
-    {% for post in site.posts %}
-    <li>
-      <a href="{{ post.url | relative_url }}">
-        <span class="what">{{ post.title }}</span>
-        {% if post.summary %}<span class="why">{{ post.summary }}</span>{% endif %}
-        <span class="when">{% if post.kind %}{{ post.kind }} · {% endif %}{{ post.date | date: "%b %-d, %Y" }}</span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
+<main id="main">
+  <nav class="pile" id="inside" aria-label="What's in the pit">
+    <h2 class="pile-title">What’s in the pit</h2>
+    <ul class="list">
+      <li>
+        <a href="#snippets">
+          <span class="what">Snippets and pools</span>
+          <span class="why">Experimental effects for designers who’ll try anything, grouped by mood. Each one is a prompt you can paste.</span>
+        </a>
+      </li>
+      <li>
+        <a href="#playbook">
+          <span class="what">Prompt playbook</span>
+          <span class="why">Fifteen ready-to-paste prompts that get AI coding tools to build smooth, polished motion.</span>
+        </a>
+      </li>
+      {% for post in site.posts %}
+      <li>
+        <a href="#{{ post.slug }}">
+          <span class="what">{{ post.title }}</span>
+          {% if post.summary %}<span class="why">{{ post.summary }}</span>{% endif %}
+          <span class="when">{% if post.kind %}{{ post.kind }} · {% endif %}{{ post.date | date: "%b %-d, %Y" }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <section class="chapter" id="snippets" aria-labelledby="snippets-title">
+    <p class="meta">For designers willing to experiment</p>
+    <h2 class="chapter-title" id="snippets-title">Snippets and pools</h2>
+    <p class="lede">Small, strange effects sorted into pools by mood. Pick a pool, take a snippet, paste it into your AI tool and bend it until it’s yours.</p>
+    <div class="prose">{{ snippets | markdownify | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' }}</div>
+  </section>
+
+  <section class="chapter" id="playbook" aria-labelledby="playbook-title">
+    <p class="meta">Living section · Updated Dec 14, 2026</p>
+    <h2 class="chapter-title" id="playbook-title">Prompt playbook</h2>
+    <p class="lede">Ready-to-paste prompts that get AI coding tools to build polished motion instead of generic motion.</p>
+    <div class="prose">{{ playbook | markdownify | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' }}</div>
+  </section>
+
+  {% for post in site.posts %}
+  <section class="chapter" id="{{ post.slug }}" aria-labelledby="{{ post.slug }}-title">
+    <p class="meta">{% if post.kind %}{{ post.kind }} · {% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></p>
+    <h2 class="chapter-title" id="{{ post.slug }}-title">{{ post.title }}</h2>
+    {% if post.summary %}<p class="lede">{{ post.summary }}</p>{% endif %}
+    <div class="prose">{{ post.content | replace: '<h3', '<h4' | replace: '</h3>', '</h4>' | replace: '<h2', '<h3' | replace: '</h2>', '</h3>' }}</div>
+  </section>
+  {% endfor %}
 </main>
