@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Where things stand"
+title: "Where animation and UI stand in vibe coding"
 kind: Catch-up
-summary: "Browsers can now do scroll animations and page transitions on their own, animation libraries teach your AI tool, and the \"AI look\" has a known recipe to avoid."
+summary: "A plain-English catch-up: what browsers can now animate on their own, which AI tools handle motion well, and how to avoid the \"AI look\"."
 ---
 
 ## The short version

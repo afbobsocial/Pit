@@ -1,38 +1,31 @@
 ---
 layout: default
 body_class: home
-title: Animation and UI craft for vibe coding
 ---
-<section class="hero">
-  <h1 class="stack" aria-label="pit">
-    <span aria-hidden="true">P</span><span aria-hidden="true">I</span><span aria-hidden="true">T</span>
-    <i class="lens"></i>
-  </h1>
-  <p class="tagline rise" style="--d:0">What's new in animation, interaction and UI craft for vibe coding, in plain English.</p>
-  <div class="actions rise" style="--d:1">
-    <a class="btn" href="{{ '/playbook/' | relative_url }}">Open the prompt playbook</a>
-    <a class="btn ghost" href="#feed">Read the feed</a>
-  </div>
-</section>
+<header class="hero">
+  {% include brand.html intro=true %}
+  <p class="tagline">I’m collecting AI repos, .mds and junk overall<br>You’re free to take it.</p>
+  <a class="down" href="#main" aria-label="See what's in the pit">↓</a>
+</header>
 
-<a class="band rise" style="--d:2" href="{{ '/playbook/' | relative_url }}">
-  <h2>Prompt playbook</h2>
-  <p>Copy-and-paste prompts that get AI coding tools to build polished motion: page transitions, scroll reveals, button presses, drawers, text reveals and more. Each one comes with a fix for when it goes wrong.</p>
-  <span class="btn go">15 prompts and counting</span>
-</a>
-
-<h2 class="feed-title" id="feed">The feed</h2>
-<ul class="feed">
-  {% for post in site.posts %}
-  <li>
-    <a href="{{ post.url | relative_url }}">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      <div>
-        <h3>{{ post.title }} <span class="arrow" aria-hidden="true">→</span></h3>
-        {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
-      </div>
-      {% if post.kind %}<span class="tag">{{ post.kind }}</span>{% endif %}
-    </a>
-  </li>
-  {% endfor %}
-</ul>
+<main id="main" class="pile">
+  <h2 class="pile-title">What’s in the pit</h2>
+  <ul class="list">
+    <li>
+      <a href="{{ '/playbook/' | relative_url }}">
+        <span class="what">Prompt playbook</span>
+        <span class="why">Copy-and-paste prompts that get AI coding tools to build smooth, polished animation. 15 so far.</span>
+        <span class="when">Updated Dec 14, 2026</span>
+      </a>
+    </li>
+    {% for post in site.posts %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="what">{{ post.title }}</span>
+        {% if post.summary %}<span class="why">{{ post.summary }}</span>{% endif %}
+        <span class="when">{% if post.kind %}{{ post.kind }} · {% endif %}{{ post.date | date: "%b %-d, %Y" }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</main>
