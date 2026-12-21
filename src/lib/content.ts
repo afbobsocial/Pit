@@ -448,6 +448,64 @@ function renderDispatchMarkdown(markdown: string): string {
   }) as string;
 }
 
+function stripInlineMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function truncateHighlight(text: string, maxLen = 140): string {
+  const clean = stripInlineMarkdown(text);
+  // Prefer the first sentence when it fits comfortably
+  const sentenceMatch = clean.match(/^(.{25,}?[.!?])(?:\s|$)/);
+  if (sentenceMatch && sentenceMatch[1].length <= maxLen) {
+    return sentenceMatch[1];
+  }
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen).replace(/\s+\S*$/, "");
+  return `${sliced.replace(/[,;:.\s]+$/, "")}…`;
+}
+
+function extractDispatchHighlights(markdown: string): string[] {
+  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const bullets: string[] = [];
+
+  for (const line of lines) {
+    const match = line.match(/^-\s+(.+)$/);
+    if (match) {
+      bullets.push(truncateHighlight(match[1]));
+      if (bullets.length === 3) return bullets;
+    }
+  }
+  if (bullets.length > 0) return bullets;
+
+  // Fallback: first 3 rows of the first Markdown table (col 1: col 2)
+  const rows: string[] = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("|")) continue;
+    const cols = trimmed
+      .split("|")
+      .slice(1, -1)
+      .map((c) => stripInlineMarkdown(c));
+    if (
+      cols.length >= 2 &&
+      cols[0].toLowerCase() !== "what" &&
+      cols[0].toLowerCase() !== "technique" &&
+      cols[0].toLowerCase() !== "tool" &&
+      !/^[-:\s]+$/.test(cols[0])
+    ) {
+      rows.push(truncateHighlight(`${cols[0]}: ${cols[1]}`));
+      if (rows.length === 3) return rows;
+    }
+  }
+  return rows;
+}
+
 export function getDispatchesData(): DispatchItem[] {
   const dir = path.join(CONTENT_DIR, "dispatches");
   if (!fs.existsSync(dir)) return [];
@@ -473,6 +531,7 @@ export function getDispatchesData(): DispatchItem[] {
       kind: String(data.kind ?? "Dispatch"),
       summary: String(data.summary ?? ""),
       readingMinutes,
+      highlights: extractDispatchHighlights(content),
       html: renderDispatchMarkdown(content),
     };
   });

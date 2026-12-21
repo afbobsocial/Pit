@@ -94,6 +94,7 @@ export interface DispatchItem {
   kind: string;
   summary: string;
   readingMinutes: number;
+  highlights: string[];
   html: string;
 }
 

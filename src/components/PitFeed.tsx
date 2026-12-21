@@ -77,11 +77,17 @@ type FeedEntry =
 const SAVED_KEY = "pit_saved_v1";
 const LIKED_KEY = "pit_liked_v1";
 
-const DISPATCH_HIGHLIGHTS = [
-  "Browsers now run scroll animations and cross-page view transitions in plain CSS.",
-  "GSAP and Motion both ship official AI skills so coding tools write cleaner motion.",
-  "Avoiding default fonts, purple gradients, and bouncy curves is the fastest upgrade.",
-];
+function getLatestUpdatedDate(
+  latestDispatchFormatted: string | undefined,
+  playbookUpdated: string
+): string {
+  if (!latestDispatchFormatted) return playbookUpdated;
+  const dTime = Date.parse(latestDispatchFormatted);
+  const pTime = Date.parse(playbookUpdated);
+  if (Number.isNaN(dTime)) return playbookUpdated;
+  if (Number.isNaN(pTime)) return latestDispatchFormatted;
+  return dTime >= pTime ? latestDispatchFormatted : playbookUpdated;
+}
 
 export function PitFeed({ data }: { data: PitData }) {
   const { snippets, playbook, dispatches, totalItems } = data;
@@ -265,18 +271,22 @@ export function PitFeed({ data }: { data: PitData }) {
       item: post,
     }));
 
-    // Interleave Snippets & Playbook drops with Dispatches for a varied feed feel
+    // Interleave Snippets & Playbook drops with Dispatches spaced evenly across the feed
     const mixed: FeedEntry[] = [];
     const maxLen = Math.max(snippetEntries.length, effectEntries.length);
+    let dispatchIdx = 0;
     for (let i = 0; i < maxLen; i++) {
       if (snippetEntries[i]) mixed.push(snippetEntries[i]);
       if (effectEntries[i]) mixed.push(effectEntries[i]);
-      if (i === 1 && dispatchEntries.length > 0) {
-        mixed.push(...dispatchEntries);
+      // Drop newest dispatch right after the first pair, then space remaining ones out
+      if (dispatchIdx < dispatchEntries.length && (i === 0 || (i > 0 && i % 4 === 0))) {
+        mixed.push(dispatchEntries[dispatchIdx]);
+        dispatchIdx += 1;
       }
     }
-    if (maxLen < 2 && dispatchEntries.length > 0) {
-      mixed.push(...dispatchEntries);
+    while (dispatchIdx < dispatchEntries.length) {
+      mixed.push(dispatchEntries[dispatchIdx]);
+      dispatchIdx += 1;
     }
     return mixed;
   }, [snippets.pools, playbook.effects, dispatches]);
@@ -468,6 +478,11 @@ export function PitFeed({ data }: { data: PitData }) {
     setTab("for-you");
   };
 
+  const latestUpdatedDate = getLatestUpdatedDate(
+    dispatches[0]?.formattedDate,
+    playbook.updatedDate
+  );
+
   const showPinnedRules =
     tab === "for-you" && vibeFilter === "all" && query.trim().length === 0;
 
@@ -554,7 +569,7 @@ export function PitFeed({ data }: { data: PitData }) {
               RSS
             </a>
           </div>
-          <p className="m-0 text-[12px]">Updated {playbook.updatedDate}</p>
+          <p className="m-0 text-[12px]">Updated {latestUpdatedDate}</p>
         </div>
       </aside>
 
@@ -914,13 +929,15 @@ export function PitFeed({ data }: { data: PitData }) {
                         <p className="m-0 text-[13px] font-medium text-[var(--ink-muted)] tabular-nums">
                           {entry.item.formattedDate} · {entry.item.readingMinutes} min read
                         </p>
-                        <ul className="mt-2.5 mb-0 flex list-disc flex-col gap-1.5 pl-4 text-[14px] leading-[1.48] text-[var(--ink-primary)]">
-                          {DISPATCH_HIGHLIGHTS.map((bullet) => (
-                            <li key={bullet} className="marker:text-[var(--vermilion)]">
-                              {bullet}
-                            </li>
-                          ))}
-                        </ul>
+                        {entry.item.highlights.length > 0 && (
+                          <ul className="mt-2.5 mb-0 flex list-disc flex-col gap-1.5 pl-4 text-[14px] leading-[1.48] text-[var(--ink-primary)]">
+                            {entry.item.highlights.map((bullet) => (
+                              <li key={bullet} className="marker:text-[var(--vermilion)]">
+                                {bullet}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                         <p className="mt-3 mb-0 text-[13px] font-semibold text-[var(--vermilion-ink)]">
                           Read full post
                         </p>
