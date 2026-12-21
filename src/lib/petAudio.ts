@@ -165,7 +165,31 @@ export function playWake(muted: boolean) {
   osc.stop(t + 0.2);
 }
 
-export type PetReactionType = "copy" | "shuffle";
+export function playLike(muted: boolean) {
+  if (muted) return;
+  const ctx = ensureContext();
+  if (!ctx) return;
+
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(480, t);
+  osc.frequency.exponentialRampToValueAtTime(720, t + 0.08);
+
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.linearRampToValueAtTime(0.06, t + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(t);
+  osc.stop(t + 0.15);
+}
+
+export type PetReactionType = "copy" | "shuffle" | "like";
 
 export function dispatchPetReact(type: PetReactionType) {
   if (typeof window === "undefined") return;

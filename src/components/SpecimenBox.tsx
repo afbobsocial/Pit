@@ -27,28 +27,28 @@ export function SpecimenBox({
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-[var(--hairline-subtle)] bg-[var(--surface-deep)]">
-      <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline-subtle)] bg-[var(--yellow-tint)] px-3.5 py-2 sm:px-4">
-        <span className="min-w-0 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ink-secondary)]">
+    <div className="overflow-hidden rounded-xl border border-[var(--hairline-subtle)] bg-[var(--surface-well)]">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--hairline-subtle)] bg-[var(--surface-card)] px-3.5 py-2.5 sm:px-4">
+        <span className="min-w-0 truncate text-[13px] font-medium text-[var(--ink-secondary)]">
           {label}
         </span>
         <button
           type="button"
           onClick={handleCopy}
-          className={`pit-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+          className={`pit-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
             copied
-              ? "bg-[var(--ink-primary)] text-[var(--ink-inverse)]"
-              : "bg-[var(--yellow)] text-[var(--ink-inverse)] hover:opacity-90"
+              ? "bg-[var(--vermilion-fill)] text-[var(--ink-inverse)]"
+              : "bg-[var(--ink-primary)] text-[var(--ink-inverse)] hover:bg-[var(--vermilion-fill)]"
           }`}
         >
           {copied ? (
             <>
-              <CheckIcon className="h-3 w-3" />
+              <CheckIcon className="h-3.5 w-3.5" />
               <span>Copied</span>
             </>
           ) : (
             <>
-              <CopyIcon className="h-3 w-3" />
+              <CopyIcon className="h-3.5 w-3.5" />
               <span>{actionLabel}</span>
             </>
           )}

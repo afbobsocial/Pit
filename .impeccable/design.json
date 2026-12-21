@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "name": "the pit",
-  "mode": "dark",
+  "mode": "light",
   "palette": {
-    "night": "#070024",
-    "surfaceDeep": "#040016",
-    "surfaceRaised": "#0e0734",
-    "surfaceHover": "#160d47",
-    "surfaceDock": "rgba(7, 0, 36, 0.96)",
-    "yellow": "#fcff40",
-    "yellowSoft": "rgba(252, 255, 64, 0.96)",
-    "yellowTint": "rgba(252, 255, 64, 0.08)",
-    "yellowTintStrong": "rgba(252, 255, 64, 0.14)",
-    "inkPrimary": "#eeeaf8",
-    "inkSecondary": "#c5bee0",
-    "inkMuted": "#9e96c2",
-    "inkInverse": "#070024",
-    "hairlineSubtle": "rgba(252, 255, 64, 0.15)",
-    "hairlineStrong": "rgba(252, 255, 64, 0.36)",
-    "hairlineSolid": "#fcff40"
+    "paper": "#f7f5f0",
+    "surfaceCard": "#ffffff",
+    "surfaceWell": "#f1eee6",
+    "surfaceHover": "#efece3",
+    "surfaceDock": "rgba(247, 245, 240, 0.94)",
+    "inkPrimary": "#111113",
+    "inkSecondary": "#43413d",
+    "inkMuted": "#66625a",
+    "inkInverse": "#ffffff",
+    "vermilion": "#e84200",
+    "vermilionInk": "#c93700",
+    "vermilionFill": "#d93b00",
+    "vermilionTint": "rgba(232, 66, 0, 0.08)",
+    "hairlineSubtle": "#e2dfd6",
+    "hairlineStrong": "#c5c0b4",
+    "hairlineSolid": "#111113"
   },
   "typography": {
     "brand": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
@@ -30,12 +30,13 @@
     "easeOut": "cubic-bezier(0.23, 1, 0.32, 1)",
     "durFast": "150ms",
     "durBase": "220ms",
-    "durSlow": "400ms"
+    "durSlow": "360ms"
   },
   "layout": {
-    "measureLedger": "61.25rem",
-    "measureProse": "42.5rem",
-    "dockHeight": "56px",
-    "grainOpacity": 0.22
+    "maxWidth": "1220px",
+    "leftRail": "256px",
+    "feedStream": "636px",
+    "rightRail": "300px",
+    "grainOpacity": 0.055
   }
 }

@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070024",
+  themeColor: "#f7f5f0",
   width: "device-width",
   initialScale: 1,
 };
@@ -67,8 +67,8 @@ export default function RootLayout({
       <body>
         <div className="pit-grain" aria-hidden="true" />
         <div className="pit-progress" aria-hidden="true" />
-        <a className="skip-link" href="#ledger">
-          Skip to content
+        <a className="skip-link" href="#feed">
+          Skip to feed
         </a>
         {children}
       </body>
